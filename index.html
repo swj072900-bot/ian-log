@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이안 기록</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이안 기록">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff4ec">
+<meta name="robots" content="noindex,nofollow">
+<style>body{margin:0;font-family:-apple-system,sans-serif;background:#fff4ec;color:#5a3a2a;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}button{font:inherit;padding:10px 18px;border-radius:12px;border:0;background:#e8602f;color:#fff;margin-top:12px}</style>
+</head>
+<body>
+<div id="l">이안 기록 불러오는 중…</div>
+<script>
+/* 앱 본문은 구글 서버에서 받아 와요. 받은 본문은 이 휴대폰에 보관해서 다음에는 바로 열리고, 인터넷이 안 돼도 열려요. */
+var API='https://script.google.com/macros/s/AKfycbwkGbZuXNNqfJdzg5DKQBIVunYEQGBohOybHY06jfv7W7SbTDAow6TpVI46kV511Km8/exec';
+var K='ian-app-html';
+function ok(h){return h&&h.indexOf("const BUILD='")>0&&h.indexOf('</html>')>0}
+function show(h){document.open();document.write(h);document.close()}
+function get(){return fetch(API+'?app=1&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){if(!ok(h))throw new Error('bad');try{localStorage.setItem(K,h)}catch(e){}return h})}
+var c=null;try{c=localStorage.getItem(K)}catch(e){}
+if(ok(c)){show(c);get().catch(function(){})}
+else get().then(show).catch(function(){document.getElementById('l').innerHTML='인터넷 연결을 확인해 주세요.<br><button onclick="location.reload()">다시 시도</button>'});
+</script>
+</body>
+</html>
