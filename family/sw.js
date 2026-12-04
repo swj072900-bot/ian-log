@@ -1,6 +1,6 @@
 /* 아기 기록(가족용) — 시작 화면을 보관하고, 푸시 알림을 띄워요. 알림 내용은 각 가족의 기록 서버에서 받아요. */
-const C = 'fam-shell-v1';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'manifest.webmanifest', '../apple-touch-icon.png', '../icon-192.png']))); self.skipWaiting(); });
+const C = 'fam-shell-v2';
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== 'fam-cfg' && k.indexOf('fam-') === 0).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
@@ -18,7 +18,7 @@ self.addEventListener('push', e => {
     .then(r => r ? r.json() : null).catch(() => null)
     .then(m => self.registration.showNotification((m && m.t) || '아기 기록', {
       body: (m && m.b) || '새 알림이 있어요', tag: (m && m.tag) || 'baby', renotify: true,
-      icon: '../icon-192.png', badge: '../icon-192.png', data: {url: './'}
+      icon: 'icon-192.png', badge: 'icon-192.png', data: {url: './'}
     })));
 });
 self.addEventListener('notificationclick', e => {
